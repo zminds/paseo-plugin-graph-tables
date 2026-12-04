@@ -13,7 +13,7 @@ Automatic rendering of diagrams, charts, and interactive views depends on the sy
 - `~/.claude/skills/paseo-graph-tables/SKILL.md`
 - `~/.gemini/config/skills/paseo-graph-tables/SKILL.md`
 
-Interactive agents read this skill (together with prompt injection on providers that support `agent.open.before`) to know when and how to emit `paseo-view` / `paseo-graph` blocks or call `show_view`. ACP providers that do not receive `appendSystemPrompt` rely entirely on this skill for automatic rendering.
+The plugin never injects a system prompt. Interactive agents learn the format from two additive channels only: this skill (when the agent loads it) and the `show_view` tool description (always in the tool list when the tool is attached). Agents that load neither still render correctly if they emit `paseo-view` / `paseo-graph` blocks, but they have no reason to discover the convention.
 
 To keep automatic rendering working, do not disable skills:
 
@@ -32,7 +32,7 @@ To keep automatic rendering working, do not disable skills:
 
 ## Setup and source permissions
 
-Open **Settings -> Graph & Tables** to manage skill synchronization, prompt injection, the `show_view` tool, automatic Markdown table upgrades, row limits, export folder, and dynamic data source switches.
+Open **Settings -> Graph & Tables** to manage skill synchronization, the `show_view` tool, automatic Markdown table upgrades, row limits, export folder, and dynamic data source switches.
 
 File, folder, and HTTP sources stay off until you enable them. SQLite is on by default and runs through Node's read-only SQL interface, accepting one SQL statement and rejecting sqlite3 client commands such as `.shell` or `.read`. PostgreSQL (`psql`, resolving connection strings from `.env` or the environment), shell commands, and inline scripts (`python`, `node`, `sh`, `bash`, `ruby`, `perl`) stay off until you enable them.
 
@@ -42,7 +42,7 @@ Earlier versions may have left a `paseo-graph-tables-views` directory in the dae
 
 ## Compatibility and platform notes
 
-- Requires Paseo `0.14.0` or later for `agent.open.before` prompt/tool hooks and `Markdown` UI rendering.
+- Requires Paseo `0.14.0` or later for the `agent.open.before` tool hook and `Markdown` UI rendering.
 - Registered under plugin ID `agent-graph-tables` so its selective view and diagram transformers run before general timeline plugins such as `better-paseo`, while leaving ordinary messages and unrelated tool calls unchanged.
 - Existing symbolic links in global skill directories are preserved during sync; note that Codex requires either a regular `SKILL.md` file or a directory symlink rather than a standalone `SKILL.md` file symlink.
 - On web and desktop, charts and diagrams render as interactive SVG; on iOS and Android, views render with React Native primitives.

@@ -6,7 +6,6 @@ export const pluginSettings = defineSettings({
   scope: "host",
   version: 1,
   schema: z.object({
-    enablePromptInjection: z.boolean().default(true),
     enableShowViewTool: z.boolean().default(true),
     installGlobalSkills: z.boolean().default(true),
     upgradeMarkdownTables: z.boolean().default(true),

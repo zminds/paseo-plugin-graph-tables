@@ -13,7 +13,7 @@ Graph & Tables 在 Paseo 的智能体对话时间线和工作区面板中渲染�
 - `~/.claude/skills/paseo-graph-tables/SKILL.md`
 - `~/.gemini/config/skills/paseo-graph-tables/SKILL.md`
 
-智能体会读取该 Skill（在支持 `agent.open.before` 钩子的 Provider 上还会同步注入提示词），从而在合适场景自动输出 `paseo-view` / `paseo-graph` 代码块或调用 `show_view`。对于不接收 `appendSystemPrompt` 的 ACP 类型 Provider，自动渲染完全依赖该 Skill 生效。
+插件不会注入任何系统提示词。智能体只通过两条附加通道了解格式：该 Skill（被加载时生效）与 `show_view` 工具描述（工具挂载后常驻工具列表）。两者都没拿到的智能体，若自行写出 `paseo-view` / `paseo-graph` 代码块仍能正常渲染，只是没有理由主动发现这套约定。
 
 为保证自动渲染正常工作，请勿禁用 Skills：
 
@@ -32,7 +32,7 @@ Graph & Tables 在 Paseo 的智能体对话时间线和工作区面板中渲染�
 
 ## 配置与数据源权限
 
-打开 **设置 -> Graph & Tables**，可配置全局技能同步、提示词注入、`show_view` 工具、Markdown 表格自动升级、行数上限、导出目录以及动态数据源开关。
+打开 **设置 -> Graph & Tables**，可配置全局技能同步、`show_view` 工具、Markdown 表格自动升级、行数上限、导出目录以及动态数据源开关。
 
 文件（`file`）、目录（`folder`）和 HTTP（`http`）数据源默认关闭，需手动开启后才可运行。SQLite 默认开启，并通过 Node 的只读 SQL 接口执行，仅接受单条 SQL 语句，不接受 `.shell`、`.read` 等 sqlite3 客户端命令。PostgreSQL（通过 `psql` 运行，从 `.env` 或环境变量解析连接串）、Shell 命令（`command`）与内联脚本（`python`、`node`、`sh`、`bash`、`ruby`、`perl`）默认保持关闭，需明确开启后才会启用。
 

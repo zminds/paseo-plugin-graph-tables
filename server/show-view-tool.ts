@@ -14,12 +14,12 @@ export function createShowViewTool(
     name: "show_view",
     title: "Show interactive view",
     description:
-      "Render an interactive table, chart, KPI stats, gantt, heatmap, calendar, colors, code, or diagram in the user's timeline. Pass a view JSON object with static data/nodes/items OR a live source (file, folder, sqlite, postgres, http, command, script). Returns a <<paseo-view:...>> token to place on its own line in your response.",
+      "Render an interactive view in the user's timeline: table, chart, stats, gantt, heatmap, calendar, colors, code, or graph. Use it when the answer is naturally rows and records, a trend or comparison, key metrics with deltas, a schedule, an x-by-y grid, daily activity, or an architecture and flow. Keep to 1-2 views per reply and never add one just to decorate. Accepts static data/nodes/items or a live source (file, folder, sqlite, postgres, http, command, script). Returns a <<paseo-view:...>> token to place on its own line in your response.",
     input: z.object({
       view: z
         .union([z.record(z.string(), z.unknown()), z.string()])
         .describe(
-          'View specification object (or JSON string): { "type": "table"|"chart"|"stats"|"gantt"|"heatmap"|"calendar"|"colors"|"code"|"graph", "title": "...", "data": [...] | "source": {...}, "controls": [...] }',
+          'View JSON object (or JSON string): { "type": "table"|"chart"|"stats"|"gantt"|"heatmap"|"calendar"|"colors"|"code"|"graph", "title": "...", "data": [...] | "source": {...}, "controls": [...], "columns": [...] }. For small static payloads the same JSON can instead be emitted in a ```paseo-view or ```paseo-graph fenced block without calling this tool; the paseo-graph-tables skill documents the full schema.',
         ),
     }),
     async execute({ view }, { agent, signal }) {

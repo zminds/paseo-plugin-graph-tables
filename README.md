@@ -101,7 +101,7 @@ Select a screenshot to inspect individual raw desktop (1440 × 1060) and mobile 
 
 ## Features
 
-- **Agent prompt & `show_view` tool injection** via `agent.open.before` (`index.server.ts`).
+- **`show_view` tool attachment** via `agent.open.before` (`index.server.ts`). No system prompt is injected: agents learn the format from the synced skill and the tool description.
 - **Daemon-side view cache & query engine** (`server/`). Tool-backed views stay in memory until evicted or the plugin reloads or stops.
   - 7 data sources: `file` and `folder` (opt-in), `sqlite` (one read-only SQL statement, no sqlite3 client commands), `postgres` (opt-in via `.env`), `http` (opt-in), `command` (opt-in), and `script` (opt-in). A `show_view` row preview is returned to the agent and its model provider.
   - Interactive `controls`: `buttons`, `select`, `number`, `toggle`, `search`, with safe `{{id}}` parameter interpolation.
@@ -112,8 +112,8 @@ Select a screenshot to inspect individual raw desktop (1440 × 1060) and mobile 
   - Strictly isolates web SVG/canvas logic in `client/web.ts` (`Platform.OS === "web"`) with React Native fallbacks on iOS/Android and daemon-side `qlmanage` / `rsvg-convert` / `magick` PNG fallback.
 - **Workspace Panel & Settings**:
   - **Views** workspace/explorer panel (`/views` or Command Center) includes both **Live Views** and a **Demo Gallery** to test all chart types, data interactions, and exports anytime.
-  - **Settings → Graph & Tables** to toggle prompt/tool injection, Markdown table auto-upgrade, query limits, opt-in data sources, and export directory (`~/Downloads/paseo-exports`, `~/Desktop`, or workspace).
-- **Portable `SKILL.md`** included in the repository for ACP agents that do not receive `appendSystemPrompt`.
+  - **Settings → Graph & Tables** to toggle the `show_view` tool, Markdown table auto-upgrade, query limits, opt-in data sources, and export directory (`~/Downloads/paseo-exports`, `~/Desktop`, or workspace).
+- **Portable `SKILL.md`** included in the repository. It is the only channel that teaches when and how to emit views, so keep skill sync enabled.
 
 ## Development
 

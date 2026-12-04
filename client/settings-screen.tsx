@@ -94,13 +94,6 @@ function SettingsEditor({
       <SettingsSection title="Timeline & Agent Integration">
         <SettingsCard>
           <SettingsSwitch
-            label="Inject view instructions into agent prompt"
-            hint="Teaches interactive agents the paseo-view, paseo-graph, and show_view conventions on session open."
-            value={settings.values.enablePromptInjection}
-            disabled={settings.saving}
-            onValueChange={(enablePromptInjection) => patch({ enablePromptInjection })}
-          />
-          <SettingsSwitch
             label="Attach show_view agent tool"
             hint="Allows agents to query files, SQLite, HTTP APIs, and scripts and return interactive view tokens."
             value={settings.values.enableShowViewTool}
@@ -116,7 +109,7 @@ function SettingsEditor({
           />
           <SettingsSwitch
             label="Install global agent SKILL.md"
-            hint="Required for automatic rendering via skills across Codex, Claude Code, Gemini CLI, and ACP agents. Keep enabled (~/.agents/skills, ~/.claude/skills, ~/.gemini/config/skills)."
+            hint="The only channel that teaches the paseo-view / paseo-graph format and the show_view token rule, since the plugin never injects a system prompt. Keep it enabled (~/.agents/skills, ~/.claude/skills, ~/.gemini/config/skills)."
             value={settings.values.installGlobalSkills}
             disabled={settings.saving}
             onValueChange={(installGlobalSkills) => patch({ installGlobalSkills })}

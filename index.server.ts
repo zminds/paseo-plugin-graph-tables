@@ -3,7 +3,8 @@
  *
  * Re-implements Beluga's (https://github.com/beluga-labs/beluga) interactive view
  * and graph visualization workflow inside Paseo's plugin subprocess:
- * - Injects visualization instructions & `show_view` tool via `agent.open.before`
+ * - Attaches the `show_view` tool via `agent.open.before` (no system prompt injection: the
+ *   synced skill and the tool description teach the format)
  * - Hosts daemon-side data caching, live source execution, and file export RPCs
  * - Syncs global `paseo-graph-tables` SKILL.md across local agent skill directories
  */
@@ -17,7 +18,6 @@ import {
   syncPluginSkill,
 } from "./server/skill-sync";
 import { ViewStore } from "./server/view-store";
-import { GRAPH_TABLES_SYSTEM_PROMPT } from "./shared/prompt";
 import { exportViewRpc, listViewsRpc, queryViewRpc, syncSkillsRpc } from "./shared/rpc";
 import { DEFAULT_SETTINGS, pluginSettings, type GraphTablesSettings } from "./shared/settings";
 
@@ -73,24 +73,10 @@ export default function contribute(server: PluginServerContext) {
     if (request.purpose !== "interactive" || request.background) {
       return;
     }
-
-    const settings = getSettings();
-    const nextAppendPrompt = settings.enablePromptInjection
-      ? [...(request.appendSystemPrompt ?? []), GRAPH_TABLES_SYSTEM_PROMPT]
-      : request.appendSystemPrompt;
-    const nextTools = settings.enableShowViewTool
-      ? [...request.tools, showViewTool]
-      : request.tools;
-
-    if (!settings.enablePromptInjection && !settings.enableShowViewTool) {
+    if (!getSettings().enableShowViewTool) {
       return;
     }
-
-    return {
-      ...request,
-      ...(nextAppendPrompt ? { appendSystemPrompt: nextAppendPrompt } : {}),
-      tools: nextTools,
-    };
+    return { ...request, tools: [...request.tools, showViewTool] };
   });
 
   return () => {
