@@ -30,6 +30,8 @@ To keep automatic rendering working, do not disable skills:
 - Interactive controls: `buttons`, `select`, `number`, `toggle`, and `search`, with safe `{{controlId}}` parameter substitution into source queries, URLs, commands, and scripts.
 - Workspace panel: the **Views** panel lists live views held by the running plugin and includes a built-in **Demo Gallery** covering every view type, including a multi-group pipeline workflow.
 
+Multi-row Markdown tables in replies become interactive tables, and cell text renders inline Markdown, so `` `code` ``, bold, italic and links survive the upgrade.
+
 ## Setup and source permissions
 
 Open **Settings -> Graph & Tables** to manage skill synchronization, the `show_view` tool, automatic Markdown table upgrades, row limits, export folder, and dynamic data source switches.

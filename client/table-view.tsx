@@ -11,6 +11,7 @@ import { formatCellValue, visualTextUnits, type DataRow } from "../shared/query-
 import { exportViewRpc } from "../shared/rpc";
 import type { ColumnSpec } from "../shared/view-schema";
 import { ActionPopoverMenu, IconPillButton } from "./action-menu";
+import { InlineMarkdownText } from "./inline-text";
 import {
   rowsToCsv,
   rowsToJson,
@@ -238,6 +239,15 @@ export function TableView({
       },
       linkText: {
         fontSize: 12,
+        color: theme.colors.accent,
+        textDecorationLine: "underline" as const,
+      },
+      inlineCodeRun: {
+        fontFamily: "monospace",
+        fontSize: 11,
+        color: theme.colors.foreground,
+      },
+      inlineLinkRun: {
         color: theme.colors.accent,
         textDecorationLine: "underline" as const,
       },
@@ -693,15 +703,17 @@ export function TableView({
                         const isMono = col.type === "code" || col.type === "path";
                         return (
                           <View key={col.key} style={[styles.cell, alignStyle]}>
-                            <Text
+                            <InlineMarkdownText
+                              text={formatted}
                               numberOfLines={2}
                               style={[
                                 isMono ? styles.monoText : styles.cellText,
                                 col.align === "right" ? { textAlign: "right" as const } : null,
                               ]}
-                            >
-                              {formatted}
-                            </Text>
+                              monoStyle={styles.inlineCodeRun}
+                              linkStyle={styles.inlineLinkRun}
+                              codeBackgroundColor={theme.colors.surface2}
+                            />
                           </View>
                         );
                       })}
@@ -760,16 +772,18 @@ export function TableView({
                                       </Text>
                                     </View>
                                   ) : (
-                                    <Text
+                                    <InlineMarkdownText
+                                      text={formatted}
                                       selectable
                                       style={
                                         col.type === "code" || col.type === "path"
                                           ? styles.inlineMono
                                           : styles.inlineVal
                                       }
-                                    >
-                                      {formatted}
-                                    </Text>
+                                      monoStyle={styles.inlineCodeRun}
+                                      linkStyle={styles.inlineLinkRun}
+                                      codeBackgroundColor={theme.colors.surface2}
+                                    />
                                   )}
                                 </View>
                                 <Pressable

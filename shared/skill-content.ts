@@ -39,6 +39,8 @@ Supported \`source\` shapes (all run on the daemon host; secrets in \`.env\` are
 
 For small static payloads, emit a fenced JSON block directly (\`beluga-view\` and \`beluga-graph\` aliases are also supported).
 
+Cell strings render inline Markdown: \`code\`, **bold**, *italic*, ~~strike~~ and [label](https://url) links. Keep that formatting inside cells instead of flattening it.
+
 ### Table & controls example
 \`\`\`\`markdown
 \`\`\`paseo-view

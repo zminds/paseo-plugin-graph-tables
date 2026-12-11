@@ -30,6 +30,8 @@ Graph & Tables 在 Paseo 的智能体对话时间线和工作区面板中渲染�
 - 交互控件：支持 `buttons`、`select`、`number`、`toggle` 和 `search`，并可将 `{{controlId}}` 参数安全代入数据源查询、URL、命令或脚本中。
 - 工作区面板：打开 **Views** 面板可并排查看和刷新运行中的实时视图，内置 **Demo Gallery** 覆盖全部视图类型与多分组复杂流程示例。
 
+回复中的多行 Markdown 表格会升级为交互表格，单元格内保留行内 Markdown 渲染，`代码`、粗体、斜体与链接不会再以原始语法显示。
+
 ## 配置与数据源权限
 
 打开 **设置 -> Graph & Tables**，可配置全局技能同步、`show_view` 工具、Markdown 表格自动升级、行数上限、导出目录以及动态数据源开关。
